@@ -6,8 +6,7 @@ spring:
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl-auto: update
-    show-sql: true
+      ddl-auto: validate
 
 minio:
   minio-url: http://localhost:9000
@@ -15,3 +14,6 @@ minio:
   secret-key: supersecretpassword
   uploads-bucket: uploads
   converted-bucket: converted
+app:
+  outbox:
+    scheduler-cron: "*/2 * * * * *"

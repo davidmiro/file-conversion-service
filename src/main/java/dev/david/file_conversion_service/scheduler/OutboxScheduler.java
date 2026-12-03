@@ -20,7 +20,7 @@ public class OutboxScheduler {
     private final OutboxEventRepository outboxEventRepository;
     private final KafkaTemplate<String, String> kafkaTemplate;
 
-    @Scheduled(fixedDelay = 2000)
+    @Scheduled(cron = "${app.outbox.scheduler-cron}")
     public void processOutboxMessages() {
 
         List<OutboxEvent> pendingEvents = outboxEventRepository.findTop50ByStatusOrderByCreatedAtAsc(OutboxStatus.PENDING);
