@@ -65,7 +65,7 @@ public class ConversionEventHandler {
         }
         try {
             String payload = objectMapper.writeValueAsString(completedEvent);
-            OutboxEvent outboxEvent = new OutboxEvent(UUID.randomUUID(),
+            OutboxEvent outboxEvent = new OutboxEvent(
                     completedTopic,
                     event.eventId().toString(),
                     payload,

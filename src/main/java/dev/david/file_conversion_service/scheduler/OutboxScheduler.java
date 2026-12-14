@@ -7,6 +7,7 @@ import dev.david.file_conversion_service.repository.OutboxEventRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -21,6 +22,7 @@ public class OutboxScheduler {
     private final KafkaTemplate<String, String> kafkaTemplate;
 
     @Scheduled(cron = "${app.outbox.scheduler-cron}")
+    @Transactional
     public void processOutboxMessages() {
 
         List<OutboxEvent> pendingEvents = outboxEventRepository.findTop50ByStatusOrderByCreatedAtAsc(OutboxStatus.PENDING);

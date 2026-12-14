@@ -13,7 +13,6 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 @Entity
 @Table(name = "outbox_events")
 public class OutboxEvent {
@@ -33,4 +32,12 @@ public class OutboxEvent {
     @Enumerated(EnumType.STRING)
     private OutboxStatus status;
     private Instant createdAt;
+
+    public OutboxEvent(String topic, String key, String payload, OutboxStatus status, Instant createdAt) {
+        this.topic = topic;
+        this.key = key;
+        this.payload = payload;
+        this.status = status;
+        this.createdAt = createdAt;
+    }
 }
